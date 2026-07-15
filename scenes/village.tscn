@@ -1,0 +1,320 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/village.gd" id="1_village"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/villager.tscn" id="3_villager"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(1100, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(24, 720)
+
+[node name="Village" type="Node2D"]
+script = ExtResource("1_village")
+
+[node name="Floor" type="Polygon2D" parent="."]
+z_index = -2
+color = Color(0.22, 0.28, 0.18, 1)
+polygon = PackedVector2Array(-520, -340, 520, -340, 520, 340, -520, 340)
+
+[node name="Path" type="Polygon2D" parent="."]
+z_index = -1
+color = Color(0.32, 0.3, 0.22, 1)
+polygon = PackedVector2Array(-40, -300, 40, -300, 80, 300, -80, 300)
+
+[node name="Well" type="Polygon2D" parent="."]
+z_index = -1
+position = Vector2(0, -40)
+color = Color(0.35, 0.4, 0.48, 1)
+polygon = PackedVector2Array(-28, -10, 28, -10, 24, 18, -24, 18)
+
+[node name="HutMira" type="Polygon2D" parent="."]
+z_index = -1
+position = Vector2(-280, -120)
+color = Color(0.4, 0.28, 0.18, 1)
+polygon = PackedVector2Array(-50, 30, -50, -20, 0, -50, 50, -20, 50, 30)
+
+[node name="HutTorin" type="Polygon2D" parent="."]
+z_index = -1
+position = Vector2(280, -80)
+color = Color(0.28, 0.32, 0.26, 1)
+polygon = PackedVector2Array(-45, 28, -45, -18, 0, -42, 45, -18, 45, 28)
+
+[node name="HutLina" type="Polygon2D" parent="."]
+z_index = -1
+position = Vector2(40, 180)
+color = Color(0.36, 0.26, 0.34, 1)
+polygon = PackedVector2Array(-55, 26, -55, -16, 0, -44, 55, -16, 55, 26)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, -352)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 352)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-532, 0)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(532, 0)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(0, 80)
+
+[node name="Mira" parent="." instance=ExtResource("3_villager")]
+position = Vector2(-220, -90)
+villager_id = "mira"
+display_name = "Mira"
+role_line = "the baker"
+body_color = Color(0.9, 0.55, 0.4, 1)
+quest_id = "ember_berry"
+
+[node name="Torin" parent="." instance=ExtResource("3_villager")]
+position = Vector2(230, -50)
+villager_id = "torin"
+display_name = "Torin"
+role_line = "the old woodsman"
+body_color = Color(0.45, 0.55, 0.5, 1)
+quest_id = "lucky_charm"
+
+[node name="Lina" parent="." instance=ExtResource("3_villager")]
+position = Vector2(20, 220)
+villager_id = "lina"
+display_name = "Lina"
+role_line = "the weaver"
+body_color = Color(0.7, 0.45, 0.75, 1)
+quest_id = "thread_thief"
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="PanelContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 64.0
+grow_horizontal = 2
+
+[node name="Margin" type="MarginContainer" parent="HUD/TopBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TopBar/Margin"]
+layout_mode = 2
+
+[node name="HudName" type="Label" parent="HUD/TopBar/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Hero"
+
+[node name="RestBanner" type="Label" parent="HUD/TopBar/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Emberhollow · talk to villagers for little stories"
+
+[node name="BottomHint" type="PanelContainer" parent="HUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -44.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HudHint" type="Label" parent="HUD/BottomHint"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "WASD move · E talk · J journal"
+horizontal_alignment = 1
+
+[node name="DialoguePanel" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -180.0
+offset_right = 300.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueMargin" type="MarginContainer" parent="HUD/DialoguePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="DialogueVBox" type="VBoxContainer" parent="HUD/DialoguePanel/DialogueMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DialogueTitle" type="Label" parent="HUD/DialoguePanel/DialogueMargin/DialogueVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Villager"
+horizontal_alignment = 1
+
+[node name="DialogueBody" type="Label" parent="HUD/DialoguePanel/DialogueMargin/DialogueVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 140)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Story text"
+autowrap_mode = 3
+
+[node name="BtnPrimary" type="Button" parent="HUD/DialoguePanel/DialogueMargin/DialogueVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "I'll help"
+
+[node name="BtnSecondary" type="Button" parent="HUD/DialoguePanel/DialogueMargin/DialogueVBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Not yet"
+
+[node name="BtnClose" type="Button" parent="HUD/DialoguePanel/DialogueMargin/DialogueVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+text = "Step back"
+
+[node name="JournalPanel" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -220.0
+offset_right = 280.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="JournalMargin" type="MarginContainer" parent="HUD/JournalPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="JournalVBox" type="VBoxContainer" parent="HUD/JournalPanel/JournalMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="JournalTitle" type="Label" parent="HUD/JournalPanel/JournalMargin/JournalVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Quest Journal"
+horizontal_alignment = 1
+
+[node name="JournalSubtitle" type="Label" parent="HUD/JournalPanel/JournalMargin/JournalVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Little stories you carry — not a checklist."
+horizontal_alignment = 1
+modulate = Color(0.75, 0.78, 0.7, 1)
+
+[node name="JournalScroll" type="ScrollContainer" parent="HUD/JournalPanel/JournalMargin/JournalVBox"]
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="JournalInner" type="VBoxContainer" parent="HUD/JournalPanel/JournalMargin/JournalVBox/JournalScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="JournalEmpty" type="Label" parent="HUD/JournalPanel/JournalMargin/JournalVBox/JournalScroll/JournalInner"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "No tales yet."
+autowrap_mode = 3
+
+[node name="JournalList" type="VBoxContainer" parent="HUD/JournalPanel/JournalMargin/JournalVBox/JournalScroll/JournalInner"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="JournalClose" type="Button" parent="HUD/JournalPanel/JournalMargin/JournalVBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Close journal (J)"
+
+[node name="EndingPanel" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -160.0
+offset_right = 300.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndingMargin" type="MarginContainer" parent="HUD/EndingPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="EndingVBox" type="VBoxContainer" parent="HUD/EndingPanel/EndingMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="EndingTitle" type="Label" parent="HUD/EndingPanel/EndingMargin/EndingVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Tale complete"
+horizontal_alignment = 1
+
+[node name="EndingBody" type="Label" parent="HUD/EndingPanel/EndingMargin/EndingVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 120)
+layout_mode = 2
+text = "Ending."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="EndingClose" type="Button" parent="HUD/EndingPanel/EndingMargin/EndingVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Return to the village"
+
+[connection signal="pressed" from="HUD/DialoguePanel/DialogueMargin/DialogueVBox/BtnPrimary" to="." method="_on_primary"]
+[connection signal="pressed" from="HUD/DialoguePanel/DialogueMargin/DialogueVBox/BtnSecondary" to="." method="_on_secondary"]
+[connection signal="pressed" from="HUD/DialoguePanel/DialogueMargin/DialogueVBox/BtnClose" to="." method="_on_close_dialogue"]
+[connection signal="pressed" from="HUD/JournalPanel/JournalMargin/JournalVBox/JournalClose" to="." method="_on_journal_close"]
+[connection signal="pressed" from="HUD/EndingPanel/EndingMargin/EndingVBox/EndingClose" to="." method="_on_ending_close"]

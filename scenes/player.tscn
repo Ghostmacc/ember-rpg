@@ -1,0 +1,67 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/projectile.tscn" id="2_proj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 14.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sword"]
+size = Vector2(36, 22)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_player")
+projectile_scene = ExtResource("2_proj")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 0
+centered = true
+offset = Vector2(0, -8)
+
+[node name="BodyVisual" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.3, 0.55, 0.95, 1)
+polygon = PackedVector2Array(0, -16, 14, -6, 12, 14, -12, 14, -14, -6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="NameTag" type="Label" parent="."]
+offset_left = -48.0
+offset_top = -48.0
+offset_right = 48.0
+offset_bottom = -28.0
+theme_override_font_sizes/font_size = 12
+text = "Hero"
+horizontal_alignment = 1
+
+[node name="SwordVisual" type="Polygon2D" parent="."]
+visible = false
+position = Vector2(18, 0)
+color = Color(0.85, 0.85, 0.9, 1)
+polygon = PackedVector2Array(0, -4, 28, 0, 0, 4, 4, 0)
+
+[node name="BowVisual" type="Polygon2D" parent="."]
+visible = false
+position = Vector2(16, 0)
+color = Color(0.7, 0.45, 0.25, 1)
+polygon = PackedVector2Array(0, -12, 6, -6, 8, 0, 6, 6, 0, 12, 2, 0)
+
+[node name="SwordHit" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 4
+monitoring = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SwordHit"]
+position = Vector2(28, 0)
+shape = SubResource("RectangleShape2D_sword")
+disabled = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[connection signal="body_entered" from="SwordHit" to="." method="_on_sword_hit_body_entered"]

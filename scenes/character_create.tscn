@@ -1,0 +1,182 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/character_create.gd" id="1_create"]
+
+[node name="CharacterCreate" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_create")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.07, 0.09, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(560, 520)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Create your hero"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.72, 0.68, 1)
+text = "Name them. Choose a look. Pick how they fight.
+This is the heart of the dream — they should feel like YOURS."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Sep1" type="HSeparator" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="NameRow" type="VBoxContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="NameCaption" type="Label" parent="Center/Panel/Margin/VBox/NameRow"]
+layout_mode = 2
+text = "Name"
+
+[node name="NameEdit" type="LineEdit" parent="Center/Panel/Margin/VBox/NameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Type a name…"
+max_length = 20
+alignment = 1
+caret_blink = true
+
+[node name="LookRow" type="VBoxContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LookCaption" type="Label" parent="Center/Panel/Margin/VBox/LookRow"]
+layout_mode = 2
+text = "Look"
+
+[node name="LookControls" type="HBoxContainer" parent="Center/Panel/Margin/VBox/LookRow"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="LookPrev" type="Button" parent="Center/Panel/Margin/VBox/LookRow/LookControls"]
+custom_minimum_size = Vector2(48, 40)
+layout_mode = 2
+text = "◀"
+
+[node name="LookPreview" type="ColorRect" parent="Center/Panel/Margin/VBox/LookRow/LookControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+color = Color(0.3, 0.55, 0.95, 1)
+
+[node name="LookSprite" type="TextureRect" parent="Center/Panel/Margin/VBox/LookRow/LookControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 0
+
+[node name="LookNext" type="Button" parent="Center/Panel/Margin/VBox/LookRow/LookControls"]
+custom_minimum_size = Vector2(48, 40)
+layout_mode = 2
+text = "▶"
+
+[node name="LookLabel" type="Label" parent="Center/Panel/Margin/VBox/LookRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Blue cloak"
+horizontal_alignment = 1
+
+[node name="ClassRow" type="VBoxContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ClassCaption" type="Label" parent="Center/Panel/Margin/VBox/ClassRow"]
+layout_mode = 2
+text = "Class"
+
+[node name="ClassButtons" type="HBoxContainer" parent="Center/Panel/Margin/VBox/ClassRow"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="SwordButton" type="Button" parent="Center/Panel/Margin/VBox/ClassRow/ClassButtons"]
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+text = "Sword"
+
+[node name="BowButton" type="Button" parent="Center/Panel/Margin/VBox/ClassRow/ClassButtons"]
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+text = "Bow"
+
+[node name="ClassLabel" type="Label" parent="Center/Panel/Margin/VBox/ClassRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Class: Sword (melee)"
+horizontal_alignment = 1
+
+[node name="Sep2" type="HSeparator" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Summary" type="Label" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "You will be …"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ErrorLabel" type="Label" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.55, 0.4, 1)
+text = "Type a name so this hero feels like yours."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BeginButton" type="Button" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+disabled = true
+text = "Begin the fight"
+
+[connection signal="text_changed" from="Center/Panel/Margin/VBox/NameRow/NameEdit" to="." method="_on_name_changed"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/LookRow/LookControls/LookPrev" to="." method="_on_look_prev"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/LookRow/LookControls/LookNext" to="." method="_on_look_next"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/ClassRow/ClassButtons/SwordButton" to="." method="_on_class_sword"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/ClassRow/ClassButtons/BowButton" to="." method="_on_class_bow"]
+[connection signal="pressed" from="Center/Panel/Margin/VBox/BeginButton" to="." method="_on_begin"]

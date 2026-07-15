@@ -1,0 +1,7 @@
+# Godot 4+ ignore list
+.godot/
+*.translation
+export_presets.cfg
+*.mono/
+data_*/
+mono_crash.*.json
